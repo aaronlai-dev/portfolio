@@ -16,11 +16,11 @@ export const Preloader = ({ isLoading = true }: PreloaderProps) => {
 
     }, 100);
 
-    if (progress == 100) {
+    if (progress >= 100) {
       setFinished(true);
     }
     return () => clearInterval(interval);
-  }, [isLoading]);
+  }, [isLoading, progress]);
 
   return (
     <AnimatePresence>

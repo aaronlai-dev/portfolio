@@ -47,10 +47,7 @@ export default function App() {
     if (aboutRef.current) observer.observe(aboutRef.current);
 
     return () => {
-      if (heroRef.current) observer.unobserve(heroRef.current);
-      if (projectsRef.current) observer.unobserve(projectsRef.current);
-      if (skillsRef.current) observer.unobserve(skillsRef.current);
-      if (aboutRef.current) observer.unobserve(aboutRef.current);
+      observer.disconnect();
     };
   }, []);
 

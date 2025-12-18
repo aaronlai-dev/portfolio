@@ -4,11 +4,9 @@ import type { Application } from '@splinetool/runtime';
 import { useTransform, useScroll } from 'motion/react';
 
 export default function Avatar() {
-  const objectRefs = {
-    lightbulbRef: useRef<any>(null),
-    glassesRef: useRef<any>(null),
-    gradcapRef: useRef<any>(null)
-  };
+  const lightbulbRef = useRef<any>(null);
+  const glassesRef = useRef<any>(null);
+  const gradcapRef = useRef<any>(null);
 
   const { scrollYProgress } = useScroll();
 
@@ -27,27 +25,27 @@ export default function Avatar() {
       const finalPosition3 = 650 + verticalOffset3D.get();
 
       // Update positions
-      if (objectRefs.lightbulbRef.current) {
-        objectRefs.lightbulbRef.current.position.set(
-          objectRefs.lightbulbRef.current.position.x,
+      if (lightbulbRef.current) {
+        lightbulbRef.current.position.set(
+          lightbulbRef.current.position.x,
           finalPosition1,
-          objectRefs.lightbulbRef.current.position.z
+          lightbulbRef.current.position.z
         );
       }
       
-      if (objectRefs.glassesRef.current) {
-        objectRefs.glassesRef.current.position.set(
-          objectRefs.glassesRef.current.position.x,
+      if (glassesRef.current) {
+        glassesRef.current.position.set(
+          glassesRef.current.position.x,
           finalPosition2,
-          objectRefs.glassesRef.current.position.z
+          glassesRef.current.position.z
         );
       }
       
-      if (objectRefs.gradcapRef.current) {
-        objectRefs.gradcapRef.current.position.set(
-          objectRefs.gradcapRef.current.position.x,
+      if (gradcapRef.current) {
+        gradcapRef.current.position.set(
+          gradcapRef.current.position.x,
           finalPosition3,
-          objectRefs.gradcapRef.current.position.z
+          gradcapRef.current.position.z
         );
       }
 
@@ -62,9 +60,9 @@ export default function Avatar() {
     const obj1 = spline.findObjectByName('lightbulb');
     const obj2 = spline.findObjectByName('glasses');
     const obj3 = spline.findObjectByName('gradcap')
-    objectRefs.lightbulbRef.current = obj1;
-    objectRefs.glassesRef.current = obj2;
-    objectRefs.gradcapRef.current = obj3;
+    lightbulbRef.current = obj1;
+    glassesRef.current = obj2;
+    gradcapRef.current = obj3;
   };
 
   return (

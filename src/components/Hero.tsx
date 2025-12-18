@@ -5,7 +5,7 @@ export default function Hero() {
         Hello!
       </h1>
       <h2 className="mb-4">
-        I'm <p className="inline text-pri">Aaron Lai</p>
+        I'm <span className="inline text-pri">Aaron Lai</span>
       </h2>
       <p className="text-sm font-tili">
         and I'm a <b>full stack software developer</b> that loves to code on rainy days 

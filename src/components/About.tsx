@@ -46,8 +46,8 @@ const GridItem: React.FC<React.PropsWithChildren<GridItemProps>> = ({ children, 
 export default function About() {
   const vidRef = useRef<HTMLVideoElement>(null);
   const [isVisible, setIsVisible] = useState<boolean>(false);
-  const [familyImg, setFamilyImg] = useState<any>(null);
-  const [foodImg, setFoodImg] = useState<any>(null);
+  const [familyImg, setFamilyImg] = useState<string | null>(null);
+  const [foodImg, setFoodImg] = useState<string | null>(null);
 
   const playPause = () => {
     if (!vidRef.current) {
@@ -105,7 +105,7 @@ export default function About() {
         🇨🇳 🇯🇵 🇦🇺<br/>🇭🇰 🇨🇦 🇹🇱
       </GridItem>
       <GridItem className="bg-back-200 content-center text-sm lg:text-lg">
-        Recently into: <p className='font-semibold'>Crypto + Quantum Computing</p>
+        Recently into: <span className='font-semibold'>Crypto + Quantum Computing</span>
       </GridItem>
       <GridItem 
         className="row-span-2 bg-back-100 text-4xl text-center content-center overflow-hidden"
@@ -118,8 +118,10 @@ export default function About() {
           loop
           muted
           playsInline
+          aria-label="Bouldering video"
         >
           <source src={bouldering} type="video/mp4" />
+          Your browser does not support the video tag.
         </video>
         
         <div className="flex flex-col gap-2">
@@ -130,7 +132,7 @@ export default function About() {
         </div>
       </GridItem>
       <GridItem className="hidden md:block row-span-2 col-span-2 bg-back-300">
-        <img src={photo} className="absolute bottom-0 left-0 aspect min-h-70 max-h-76 md:max-h-80 rounded-lg" loading="lazy"/>
+        <img src={photo} alt="Profile photo" className="absolute bottom-0 left-0 aspect min-h-70 max-h-76 md:max-h-80 rounded-lg" loading="lazy"/>
         <p className="absolute bottom-4 right-4">
           me :D
         </p>
@@ -140,7 +142,8 @@ export default function About() {
       </GridItem>
       <GridItem className="row-span-2 text-5xl text-center content-center bg-back-100 overflow-hidden">
         <img
-          src={foodImg}
+          src={foodImg || ''}
+          alt={foodImg ? "Food photo" : ""}
           loading="lazy"
           onMouseEnter={() => foodHover()}
           onTouchStart={() => foodHover()}
@@ -152,14 +155,15 @@ export default function About() {
         </div>
       </GridItem>
       <GridItem className="text-center content-center text-sm lg:text-lg bg-back-200">
-        A pro at <p className='font-semibold inline'>falling fast</p> <br/>(and getting back up!)
+        A pro at <span className='font-semibold inline'>falling fast</span> <br/>(and getting back up!)
       </GridItem>
       <GridItem className="hidden md:block text-center content-center lg:text-xl bg-back-100">
         Honest Design <br/> == <br/>Good Design
       </GridItem>
       <GridItem className="col-span-2 content-center text-center md:text-xl min-h-20 bg-back-300 overflow-hidden">
         <img
-          src={familyImg}
+          src={familyImg || ''}
+          alt={familyImg ? "Family photo" : ""}
           loading="lazy"
           onMouseEnter={() => familyHover()}
           onTouchStart={() => familyHover()}
