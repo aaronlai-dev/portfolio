@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-back-50: #F0F1F2;
+  --color-back-50: #0066cc;
   --color-back-100: #e2e3de;
   --color-back-200: #c8d1cc;
   --color-back-300: #D9DFDF;
